@@ -46,7 +46,3 @@ All workflows use `anthropics/claude-code-action@v1` with the `CLAUDE_CODE_OAUTH
 - `claude-code-review.yml`: reviews every PR.
 - `claude-issue-triage.yml`: on issue opened / title-or-body edited, applies labels (type + `area:*` + `priority:*`, `needs-triage` if info is missing) and posts/updates a single "Diagnóstico automático" comment. The `area:*`/`priority:*`/`needs-triage` labels are created idempotently by the workflow itself.
 
-## Known quirks in current code
-
-- `loop()` calls `requestAnimationFrame(loop)` unconditionally after `lockPiece()`, so when `endGame()` fires from gravity the cancel is overridden and the loop keeps running behind the Game Over overlay.
-- `togglePause()` never re-adds `hidden` to the overlay on resume, so the "PAUSA" overlay stays visible.

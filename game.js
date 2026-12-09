@@ -261,6 +261,7 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    overlay.classList.add('hidden');
     lastTime = performance.now();
     loop(lastTime);
   } else {
@@ -272,6 +273,7 @@ function togglePause() {
 }
 
 function loop(ts) {
+  if (gameOver || paused) return; // descarta frames obsoletos
   const dt = ts - lastTime;
   lastTime = ts;
   dropAccum += dt;
@@ -284,6 +286,7 @@ function loop(ts) {
     }
   }
   draw();
+  if (gameOver) return; // endGame() canceló el bucle: no volver a programarlo
   animId = requestAnimationFrame(loop);
 }
 
