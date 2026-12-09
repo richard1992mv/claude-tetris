@@ -28,13 +28,15 @@ Key points in `game.js` that span multiple functions:
 - **Piece lifecycle**: `spawn()` promotes `next` to `current` and triggers `endGame()` if it collides on spawn. Any landing path (gravity in `loop`, `softDrop`, `hardDrop`) goes through `lockPiece()` → `merge()` → `clearLines()` → `spawn()`.
 - **Movement validity**: everything uses `collide(shape, x, y)`; cells with `y < 0` are allowed (above the board). `tryRotate()` tries kicks `[0, -1, 1, -2, 2]` columns.
 - **Timing**: `loop()` runs on `requestAnimationFrame`, accumulates `dt` into `dropAccum`, drops one row when `≥ dropInterval`. Pause/game over cancel `animId`; unpausing resets `lastTime` and calls `loop` directly.
-- **Scoring/level**: `LINE_SCORES[cleared] * level`; hard drop +2/cell, soft drop +1/row. `level = floor(lines/10) + 1`; `dropInterval = max(100, 1000 - (level-1)*90)`. Both recomputed only inside `clearLines()`.
+- **Pause menu**: `P`/`Escape` call `togglePause()` (no-op during game over), which shows/hides `#pause-menu` (separate from `#overlay`, which is only for game over). While `paused`, every keydown goes to `handleMenuKey()` (↑/↓ focus among `pmItems`, ←/→ change level on the selector, P/Esc resume); game controls are blocked. Input lock on resume/restart: keys pressed while paused go into `heldKeys` and are ignored until their keyup, plus all game keys are ignored for `RESUME_LOCK_MS` (`inputLockUntil`). Game keys also ignore events targeting form fields (`isFormField`).
+- **Scoring/level**: `LINE_SCORES[cleared] * level`; hard drop +2/cell, soft drop +1/row. `level = max(gameStartLevel, floor(lines/10) + 1)`; `dropInterval = max(100, 1000 - (level-1)*90)`. Both recomputed inside `clearLines()` and set initially by `init()`.
+- **Start level**: `startLevel` (1–10) is the user preference, persisted in `localStorage` (`tetris-start-level`) via `setStartLevel()`; `init()` copies it into `gameStartLevel`, so changing it in the menu only affects the next game (or "Reiniciar").
 - **Rendering**: `draw()` redraws everything each frame (grid, board, ghost at alpha 0.2 via `ghostY()`, current piece). `drawNext()` renders only on spawn into the 120×120 `#next-canvas` (4 cells × 30 px).
 
 ## Coupling to watch
 
 - `COLS × BLOCK` and `ROWS × BLOCK` must match the `<canvas id="board">` `width`/`height` in `index.html` (currently 300×600).
-- DOM element IDs (`board`, `next-canvas`, `score`, `lines`, `level`, `overlay`, `overlay-title`, `overlay-score`, `restart-btn`, `theme-toggle`) are looked up at script load; `game.js` is loaded at the end of `<body>`.
+- DOM element IDs (`board`, `next-canvas`, `score`, `lines`, `level`, `overlay`, `overlay-title`, `overlay-score`, `restart-btn`, `theme-toggle`, `pause-menu`, `pm-resume`, `pm-restart`, `pm-controls`, `pm-controls-list`, `pm-level`) are looked up at script load; `game.js` is loaded at the end of `<body>`.
 
 - **Theming**: page colors live in CSS variables (`:root` = dark, `[data-theme="light"]` = light); canvas colors (background, grid, piece colors, bevel) live in the `THEMES` object in `game.js`. `applyTheme()` sets `data-theme`, switches `palette`, redraws both canvases, and the choice persists in `localStorage` (`tetris-theme`).
 
