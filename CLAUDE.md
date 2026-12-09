@@ -34,7 +34,9 @@ Key points in `game.js` that span multiple functions:
 ## Coupling to watch
 
 - `COLS × BLOCK` and `ROWS × BLOCK` must match the `<canvas id="board">` `width`/`height` in `index.html` (currently 300×600).
-- DOM element IDs (`board`, `next-canvas`, `score`, `lines`, `level`, `overlay`, `overlay-title`, `overlay-score`, `restart-btn`) are looked up at script load; `game.js` is loaded at the end of `<body>`.
+- DOM element IDs (`board`, `next-canvas`, `score`, `lines`, `level`, `overlay`, `overlay-title`, `overlay-score`, `restart-btn`, `theme-toggle`) are looked up at script load; `game.js` is loaded at the end of `<body>`.
+
+- **Theming**: colors live in CSS variables (`:root` = dark, `[data-theme="light"]` = light). `applyTheme()` in `game.js` sets `data-theme`, caches `--grid` into `gridColor` for `drawGrid()`, and the choice persists in `localStorage` (`tetris-theme`).
 
 ## CI (GitHub Actions)
 
