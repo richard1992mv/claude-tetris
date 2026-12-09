@@ -7,7 +7,11 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">☀️ Modo claro</button>
+  <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-label="Cambiar a modo claro" aria-pressed="false">
+    <span class="tt-icon tt-moon" aria-hidden="true">☾</span>
+    <span class="tt-icon tt-sun" aria-hidden="true">☀</span>
+    <span class="tt-knob" aria-hidden="true"></span>
+  </button>
   <h1 class="title">TETRIS</h1>
   <div class="wrapper">
     <div class="game-container">
