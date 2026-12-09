@@ -120,6 +120,30 @@ body {
   border-radius: 4px;
 }
 
+/* ---- Selector de skin ---- */
+.skin-select {
+  width: 120px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+[data-theme="light"] .skin-select {
+  color-scheme: light;
+}
+
+.skin-select:hover,
+.skin-select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
 /* ---- Controles ---- */
 .controls ul {
   list-style: none;

@@ -34,9 +34,9 @@ Key points in `game.js` that span multiple functions:
 ## Coupling to watch
 
 - `COLS × BLOCK` and `ROWS × BLOCK` must match the `<canvas id="board">` `width`/`height` in `index.html` (currently 300×600).
-- DOM element IDs (`board`, `next-canvas`, `score`, `lines`, `level`, `overlay`, `overlay-title`, `overlay-score`, `restart-btn`, `theme-toggle`) are looked up at script load; `game.js` is loaded at the end of `<body>`.
+- DOM element IDs (`board`, `next-canvas`, `score`, `lines`, `level`, `overlay`, `overlay-title`, `overlay-score`, `restart-btn`, `theme-toggle`, `skin-select`) are looked up at script load; `game.js` is loaded at the end of `<body>`.
 
-- **Theming**: page colors live in CSS variables (`:root` = dark, `[data-theme="light"]` = light); canvas colors (background, grid, piece colors, bevel) live in the `THEMES` object in `game.js`. `applyTheme()` sets `data-theme`, switches `palette`, redraws both canvases, and the choice persists in `localStorage` (`tetris-theme`).
+- **Theming / skins**: page colors live in CSS variables (`:root` = dark, `[data-theme="light"]` = light). Canvas look lives in `SKINS` in `game.js` (`retro`, `neon`, `pastel`, `pixel`), each `{ name, palettes: { dark, light }, draw(context, px, py, s, color) }`; palettes hold `bg`, `grid`, `colors[0..8]` plus skin-specific extras (`shine/shade`, `highlight/edge`, `light/dark/dither`). Skin and light/dark theme are orthogonal: `palette = SKINS[currentSkin].palettes[currentTheme]`, set by `updatePalette()`, which also redraws both canvases. `drawBlock()` keeps its signature, sets `globalAlpha` (ghost = 0.2) and delegates to the skin's `draw`; a skin's `draw` must not leak context state (Neon wraps `shadowBlur` in `save()/restore()`). `applyTheme()` persists in `localStorage` `tetris-theme`; `applySkin()` validates against `SKINS` keys (fallback `retro`) and persists in `tetris-skin`. `#skin-select` options are generated from `SKINS`; it blurs on change, and the keydown handler ignores events whose target is a `select`/`input`.
 
 ## CI (GitHub Actions)
 
