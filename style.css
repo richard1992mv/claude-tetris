@@ -201,6 +201,153 @@ kbd {
   background: var(--accent-hover);
 }
 
+/* ---- Récords ---- */
+.hidden {
+  display: none !important;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-row #restart-btn {
+  margin-top: 0;
+}
+
+.btn {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-glow);
+}
+
+.start-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-shadow: 0 0 14px var(--accent-glow);
+}
+
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.records-stats {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.new-record {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffb74d;
+  text-shadow: 0 0 12px rgba(255, 183, 77, 0.5);
+}
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.name-row {
+  display: flex;
+  gap: 8px;
+}
+
+#player-name {
+  width: 150px;
+  background: var(--board-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  user-select: text;
+}
+
+#player-name:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.records-table {
+  border-collapse: collapse;
+  min-width: 300px;
+  font-size: 13px;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.records-table th {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--label);
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.records-table td {
+  padding: 5px 8px;
+  color: var(--text);
+  border-bottom: 1px solid var(--grid);
+}
+
+.records-table td.num {
+  font-family: 'Courier New', Courier, monospace;
+  text-align: right;
+}
+
+.records-table td.date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.records-table td.empty {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  padding: 12px 8px;
+}
+
+.records-table tr.highlight td {
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-weight: 700;
+}
+
 /* ---- Toggle de tema (interruptor con estética de bloque) ---- */
 .theme-toggle {
   position: fixed;

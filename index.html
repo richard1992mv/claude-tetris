@@ -53,7 +53,41 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
-        <button id="restart-btn">Reiniciar</button>
+        <div id="gameover-records" class="records hidden">
+          <p id="game-stats" class="records-stats"></p>
+          <p id="new-record" class="new-record hidden">¡Nuevo récord!</p>
+          <form id="name-form" class="name-form hidden" autocomplete="off">
+            <label for="player-name" class="label">¡ENTRAS EN EL TOP 5! TU NOMBRE</label>
+            <div class="name-row">
+              <input id="player-name" type="text" maxlength="12" placeholder="Jugador" value="Jugador" />
+              <button id="save-btn" class="btn" type="submit">Guardar</button>
+            </div>
+          </form>
+          <table id="gameover-table" class="records-table hidden">
+            <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Fecha</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="gameover-bests" class="records-stats"></p>
+        </div>
+        <div class="btn-row">
+          <button id="restart-btn" type="button">Reiniciar</button>
+          <button id="menu-btn" class="btn btn-secondary hidden" type="button">Menú</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box">
+        <p class="start-title">RÉCORDS</p>
+        <table id="start-table" class="records-table">
+          <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Fecha</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="start-bests" class="records-stats"></p>
+        <div class="btn-row">
+          <button id="play-btn" class="btn" type="button">Jugar</button>
+          <button id="reset-records-btn" class="btn btn-secondary" type="button">Resetear récords</button>
+        </div>
       </div>
     </div>
   </div>
