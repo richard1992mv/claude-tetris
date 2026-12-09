@@ -4,19 +4,19 @@ const COLS = 10;
 const ROWS = 20;
 const BLOCK = 30;
 
-// Paletas por tema (índice = tipo de pieza: I, O, T, S, Z, J, L)
+// Paletas por tema (índice = tipo de pieza: I, O, T, S, Z, J, L, Tuerca)
 const THEMES = {
   dark: {
     bg: '#1a1a25',
     grid: '#2a2a3a',
-    colors: [null, '#4dd0e1', '#ffd54f', '#ba68c8', '#81c784', '#e57373', '#90caf9', '#ffb74d'],
+    colors: [null, '#4dd0e1', '#ffd54f', '#ba68c8', '#81c784', '#e57373', '#90caf9', '#ffb74d', '#b0bec5'],
     shine: 'rgba(255,255,255,0.25)',
     shade: 'rgba(0,0,0,0.3)',
   },
   light: {
     bg: '#ffffff',
     grid: '#d6d9e8',
-    colors: [null, '#00acc1', '#f9a825', '#8e24aa', '#43a047', '#e53935', '#1e66d0', '#ef6c00'],
+    colors: [null, '#00acc1', '#f9a825', '#8e24aa', '#43a047', '#e53935', '#1e66d0', '#ef6c00', '#607d8b'],
     shine: 'rgba(255,255,255,0.5)',
     shade: 'rgba(0,0,0,0.22)',
   },
@@ -32,7 +32,11 @@ const PIECES = [
   [[5,5,0],[0,5,5],[0,0,0]],                  // Z
   [[6,0,0],[6,6,6],[0,0,0]],                  // J
   [[0,0,7],[7,7,7],[0,0,0]],                  // L
+  [[8,8,8],[8,0,8],[8,8,8]],                  // Tuerca (3×3 hueca, reto)
 ];
+
+const NUT_TYPE = 8;
+const NUT_CHANCE = 0.08; // ~1 de cada 12 piezas
 
 const LINE_SCORES = [0, 100, 300, 500, 800];
 
@@ -72,7 +76,7 @@ function createBoard() {
 }
 
 function randomPiece() {
-  const type = Math.floor(Math.random() * 7) + 1;
+  const type = Math.random() < NUT_CHANCE ? NUT_TYPE : Math.floor(Math.random() * 7) + 1;
   const shape = PIECES[type].map(row => [...row]);
   return { type, shape, x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2), y: 0 };
 }

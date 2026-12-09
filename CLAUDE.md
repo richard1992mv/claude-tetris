@@ -23,7 +23,7 @@ Three files: `index.html` (DOM + two canvases + overlay), `style.css` (dark them
 
 Key points in `game.js` that span multiple functions:
 
-- **Board model**: `board` is a `ROWS × COLS` matrix; `0` = empty, `1–7` = piece type, which doubles as the index into `palette.colors`. Piece matrices in `PIECES` store their own type number in filled cells, so `merge()` copies the value straight into the board.
+- **Board model**: `board` is a `ROWS × COLS` matrix; `0` = empty, `1–8` = piece type, which doubles as the index into `palette.colors`. Type 8 is the hollow 3×3 "Tuerca" (challenge piece), spawned by `randomPiece()` with probability `NUT_CHANCE`; the other 7 are uniform. Piece matrices in `PIECES` store their own type number in filled cells, so `merge()` copies the value straight into the board.
 - **State** lives in top-level `let` variables (`board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId`), reset by `init()`. `init()` is also the restart handler.
 - **Piece lifecycle**: `spawn()` promotes `next` to `current` and triggers `endGame()` if it collides on spawn. Any landing path (gravity in `loop`, `softDrop`, `hardDrop`) goes through `lockPiece()` → `merge()` → `clearLines()` → `spawn()`.
 - **Movement validity**: everything uses `collide(shape, x, y)`; cells with `y < 0` are allowed (above the board). `tryRotate()` tries kicks `[0, -1, 1, -2, 2]` columns.
